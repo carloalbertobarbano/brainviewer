@@ -1,0 +1,20 @@
+[project]
+name = "fmri-viewer"
+version = "0.1.0"
+description = "A simple desktop viewer for MRI / fMRI files (NIfTI, MGZ, GIfTI, FreeSurfer)"
+authors = [
+    { name = "Carlo Alberto Barbano", email = "carlo.alberto.barbano@outlook.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "nibabel>=5.0",
+    "numpy>=1.24",
+    "pywebview>=5.0",
+]
+
+[project.scripts]
+fmri-viewer = "fmri_viewer.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"

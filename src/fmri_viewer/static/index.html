@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain Viewer</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">Brain Viewer</div>
+  <form id="folder-form" class="folder" title="The folder with your data">
+    <label for="folder-input">Folder</label>
+    <input id="folder-input" type="text" placeholder="/path/to/your/data" spellcheck="false">
+    <button type="submit">Open</button>
+    <button type="button" id="choose-folder" class="primary hidden">Choose…</button>
+  </form>
+  <div class="spacer"></div>
+  <button id="help-btn" class="ghost">How to use</button>
+</header>
+
+<main>
+  <aside id="left">
+    <nav class="tabs">
+      <button data-tab="quick" class="active">Quick views</button>
+      <button data-tab="files">Files</button>
+    </nav>
+    <section id="tab-quick" class="tab active">
+      <div id="quick-head" class="muted small"></div>
+      <div id="quick-body"></div>
+    </section>
+    <section id="tab-files" class="tab">
+      <div class="search"><input id="search" type="search" placeholder="Search file names…"></div>
+      <div id="crumbs"></div>
+      <label class="small toggle"><input id="show-all" type="checkbox"> Show files that can't be displayed</label>
+      <ul id="file-list"></ul>
+    </section>
+  </aside>
+
+  <section id="center">
+    <div id="toolbar">
+      <div class="seg" id="view-buttons">
+        <button data-view="axial" title="Slices seen from above">Top</button>
+        <button data-view="coronal" title="Slices seen from the front">Front</button>
+        <button data-view="sagittal" title="Slices seen from the side">Side</button>
+        <button data-view="multi" class="active" title="Three slice directions at once">3 views</button>
+        <button data-view="render" title="3D rendering">3D</button>
+        <button data-view="all" title="Three slice directions plus 3D">All</button>
+      </div>
+      <div class="seg hidden" id="cam-buttons" title="Turn the 3D view">
+        <button data-cam="90,10">Left</button>
+        <button data-cam="270,10">Right</button>
+        <button data-cam="0,90">Top</button>
+        <button data-cam="180,10">Front</button>
+        <button data-cam="0,10">Back</button>
+        <button data-cam="0,-90">Below</button>
+      </div>
+      <label id="inflate-box" class="hidden" title="Blend the cortex between its real folded shape and the inflated (smoothed) shape">
+        <span>Folded</span><input id="inflate" type="range" min="0" max="100" value="100"><span>Inflated</span>
+      </label>
+      <div class="spacer"></div>
+      <button id="btn-reset" class="ghost" title="Reset zoom, rotation and contrast">Reset</button>
+      <button id="btn-shot" class="ghost" title="Save a picture of the current view">Save image</button>
+      <button id="btn-clear" class="ghost" title="Remove everything from the viewer">Clear</button>
+    </div>
+    <div id="canvas-wrap">
+      <canvas id="gl"></canvas>
+      <div id="empty" class="empty">
+        <h2>Nothing loaded yet</h2>
+        <p>Pick a <b>quick view</b> on the left, or open the <b>Files</b> tab and click a file.</p>
+      </div>
+      <div id="loading" class="loading hidden"><div class="spinner"></div><span id="loading-text">Loading…</span></div>
+    </div>
+    <div id="status"><span id="status-pos"></span><span id="status-vals"></span></div>
+    <div id="time" class="hidden">
+      <div class="time-row">
+        <button id="play" title="Play / pause">▶</button>
+        <input id="frame" type="range" min="0" max="0" value="0">
+        <span id="frame-label"></span>
+        <label class="small" title="Show how the signal changes from its average, instead of the raw value">
+          <input id="pct" type="checkbox"> plot % change
+        </label>
+      </div>
+      <canvas id="plot" height="110"></canvas>
+      <div id="plot-hint" class="small muted"></div>
+    </div>
+  </section>
+
+  <aside id="right">
+    <h3>Layers <span class="muted small">(top of the list is drawn on top)</span></h3>
+    <div id="layers"><p class="muted small">Nothing loaded.</p></div>
+    <h3>About the selected file</h3>
+    <div id="info" class="small"><p class="muted">Click a file to see what it is.</p></div>
+  </aside>
+</main>
+
+<div id="toast"></div>
+
+<div id="help" class="modal hidden">
+  <div class="modal-box">
+    <button class="close" id="help-close">×</button>
+    <h2>How to use</h2>
+    <h4>Open data</h4>
+    <ul>
+      <li><b>Quick views</b> (left): ready-made views for the subject you are browsing. Click one.</li>
+      <li><b>Files</b>: click a file to show it. Click <b>＋</b> to add it on top of what is shown (for example a segmentation over the anatomy).</li>
+    </ul>
+    <h4>Mouse</h4>
+    <ul>
+      <li><b>Click</b> a slice to move the cross; the values under it appear below the image.</li>
+      <li><b>Scroll</b> to move through slices. <b>Right-drag</b> to change brightness/contrast.</li>
+      <li><b>In 3D</b>: drag to rotate, scroll to zoom, click the brain to read the value there.</li>
+      <li><b>Middle-drag</b> to pan; <b>Reset view</b> puts everything back.</li>
+    </ul>
+    <h4>fMRI</h4>
+    <ul>
+      <li>An fMRI run is a movie of the brain. Use the <b>time slider</b> or <b>▶</b> to play it.</li>
+      <li>Click a point in the brain to plot its signal over time.</li>
+    </ul>
+    <h4>Good to know</h4>
+    <ul>
+      <li>Images only line up if they are in the same <b>space</b> (subject space or MNI template). The viewer warns you when they differ.</li>
+      <li>Left and right: <b>L</b>/<b>R</b> letters are shown on the slices. The left of the brain is on the left of the screen.</li>
+    </ul>
+  </div>
+</div>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
