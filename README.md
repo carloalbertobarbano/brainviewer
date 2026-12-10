@@ -72,3 +72,7 @@ cortical surfaces, the *Folded / Inflated* slider sets how inflated the cortex i
 - Drawing is done by [NiiVue](https://github.com/niivue/niivue) (BSD-2 license,
   bundled in `src/fmri_viewer/static/vendor`). Region names come from
   FreeSurfer's `FreeSurferColorLUT.txt`.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Bundled third-party files keep their own licenses.

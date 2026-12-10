@@ -5,6 +5,8 @@ description = "A simple desktop viewer for MRI / fMRI files (NIfTI, MGZ, GIfTI, 
 authors = [
     { name = "Carlo Alberto Barbano", email = "carlo.alberto.barbano@outlook.com" }
 ]
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = [
     "nibabel>=5.0",
