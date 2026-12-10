@@ -4,6 +4,10 @@ A simple desktop viewer for MRI and fMRI files. It is made
 for people who are not experts in FreeSurfer or similar tools: point it at a
 folder, then click.
 
+![Cortical regions on a partly inflated cortex](docs/screenshot-regions.png)
+
+![fMRI on the fsaverage6 cortex, with the signal over time at the clicked point](docs/screenshot-fmri.png)
+
 It reads:
 
 - **Volumes**: NIfTI (`.nii`, `.nii.gz`) and FreeSurfer (`.mgz`, `.mgh`).
